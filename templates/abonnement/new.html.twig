@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nouvel abonnement — GymPro{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('abonnement_index') }}">Abonnements</a></li>
+                <li class="breadcrumb-item active">Nouvel abonnement</li>
+            </ol>
+        </nav>
+        <h1><i class="bi bi-plus-circle me-2"></i>Créer un abonnement</h1>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header bg-dark text-white py-3">
+                    <i class="bi bi-card-checklist me-2"></i>Détails de l'abonnement
+                </div>
+                <div class="card-body p-4">
+                    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">{{ form_label(form.type) }}</label>
+                            {{ form_widget(form.type) }}
+                            {{ form_errors(form.type) }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">{{ form_label(form.prix) }}</label>
+                            <div class="input-group">
+                                {{ form_widget(form.prix) }}
+                                <span class="input-group-text">DT</span>
+                            </div>
+                            {{ form_errors(form.prix) }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">{{ form_label(form.dateDebut) }}</label>
+                            {{ form_widget(form.dateDebut) }}
+                            {{ form_errors(form.dateDebut) }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">{{ form_label(form.dateFin) }}</label>
+                            {{ form_widget(form.dateFin) }}
+                            {{ form_errors(form.dateFin) }}
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-3 py-2">
+                        <small><i class="bi bi-info-circle me-1"></i>
+                        Après création, assignez cet abonnement à un membre depuis la fiche membre.</small>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-gym px-4">
+                            <i class="bi bi-check-circle me-1"></i>Créer l'abonnement
+                        </button>
+                        <a href="{{ path('abonnement_index') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Annuler
+                        </a>
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

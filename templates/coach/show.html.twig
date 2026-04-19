@@ -1,0 +1,105 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ coach.nom }} — GymPro{% endblock %}
+{% block body %}
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('coach_index') }}">Coachs</a></li>
+                <li class="breadcrumb-item active">{{ coach.nom }}</li>
+            </ol>
+        </nav>
+        <h1><i class="bi bi-person-badge me-2"></i>Coach — {{ coach.nom }}</h1>
+    </div>
+</div>
+<div class="container pb-5">
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card text-center">
+                <div class="card-body py-4">
+                    <div class="rounded-circle bg-dark d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width:80px;height:80px;font-size:2.2rem;color:#f4a261;">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                    <h4 class="fw-bold">{{ coach.nom }}</h4>
+                    <span class="badge bg-warning text-dark fs-6">{{ coach.specialite }}</span>
+                    <hr>
+                    <p class="text-muted">
+                        <i class="bi bi-people me-1"></i>
+                        <strong>{{ coach.membres|length }}</strong> membre(s) encadré(s)
+                    </p>
+                </div>
+                <div class="card-footer d-flex gap-2">
+                    <a href="{{ path('coach_edit', {id: coach.id}) }}" class="btn btn-warning btn-sm">
+                        <i class="bi bi-pencil me-1"></i>Modifier
+                    </a>
+                    <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                        <i class="bi bi-trash me-1"></i>Supprimer
+                    </button>
+                    <a href="{{ path('coach_index') }}" class="btn btn-outline-secondary btn-sm ms-auto">
+                        <i class="bi bi-arrow-left me-1"></i>Retour
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-dark text-white py-3">
+                    <i class="bi bi-people me-2"></i>Membres encadrés
+                </div>
+                <div class="card-body p-0">
+                    {% if coach.membres is empty %}
+                        <div class="text-center py-4 text-muted">
+                            <i class="bi bi-people display-4"></i>
+                            <p class="mt-2">Aucun membre assigné à ce coach.</p>
+                        </div>
+                    {% else %}
+                        <ul class="list-group list-group-flush">
+                            {% for membre in coach.membres %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="bi bi-person-circle text-muted me-2"></i>
+                                    <strong>{{ membre.nomComplet }}</strong>
+                                    <small class="text-muted ms-2">{{ membre.email }}</small>
+                                </div>
+                                <a href="{{ path('membre_show', {id: membre.id}) }}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">Confirmer la suppression</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Supprimer le coach <strong>{{ coach.nom }}</strong> ?
+                {% if coach.membres|length > 0 %}
+                    <div class="alert alert-warning mt-2 py-1">
+                        <small>⚠️ {{ coach.membres|length }} membre(s) seront désassignés.</small>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <form action="{{ path('coach_delete', {id: coach.id}) }}" method="post">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ coach.id) }}">
+                    <button type="submit" class="btn btn-danger">Supprimer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

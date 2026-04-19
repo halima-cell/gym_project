@@ -1,0 +1,92 @@
+{% extends 'base.html.twig' %}
+{% block title %}Coachs — GymPro{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li class="breadcrumb-item active">Coachs</li>
+            </ol>
+        </nav>
+        <div class="d-flex justify-content-between align-items-center">
+            <h1><i class="bi bi-person-badge me-2"></i>Liste des coachs</h1>
+            <a href="{{ path('coach_new') }}" class="btn btn-light text-warning fw-semibold">
+                <i class="bi bi-plus-circle me-1"></i>Nouveau coach
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    {% if coaches is empty %}
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-person-badge display-1 text-muted"></i>
+                <h4 class="mt-3 text-muted">Aucun coach enregistré</h4>
+                <a href="{{ path('coach_new') }}" class="btn btn-gym mt-2">Ajouter le premier coach</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="row g-4">
+            {% for coach in coaches %}
+            <div class="col-md-4 col-sm-6">
+                <div class="card h-100">
+                    <div class="card-body text-center py-4">
+                        <div class="rounded-circle bg-dark d-inline-flex align-items-center justify-content-center mb-3"
+                             style="width:64px;height:64px;font-size:1.8rem;color:#f4a261;">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <h5 class="card-title fw-bold mb-1">{{ coach.nom }}</h5>
+                        <span class="badge bg-warning text-dark mb-2">{{ coach.specialite }}</span>
+                        <p class="text-muted small mb-0">
+                            <i class="bi bi-people me-1"></i>
+                            {{ coach.membres|length }} membre(s) encadré(s)
+                        </p>
+                    </div>
+                    <div class="card-footer d-flex gap-2 justify-content-center">
+                        <a href="{{ path('coach_show', {id: coach.id}) }}" class="btn btn-sm btn-outline-info">
+                            <i class="bi bi-eye"></i> Détails
+                        </a>
+                        <a href="{{ path('coach_edit', {id: coach.id}) }}" class="btn btn-sm btn-outline-warning">
+                            <i class="bi bi-pencil"></i> Modifier
+                        </a>
+                        <button class="btn btn-sm btn-outline-danger"
+                                data-bs-toggle="modal" data-bs-target="#deleteModal{{ coach.id }}">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="deleteModal{{ coach.id }}" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header bg-danger text-white">
+                            <h5 class="modal-title">Confirmer la suppression</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            Supprimer le coach <strong>{{ coach.nom }}</strong> ?
+                            {% if coach.membres|length > 0 %}
+                                <div class="alert alert-warning mt-2 py-1">
+                                    <small>⚠️ {{ coach.membres|length }} membre(s) seront désassignés.</small>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                            <form action="{{ path('coach_delete', {id: coach.id}) }}" method="post">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ coach.id) }}">
+                                <button type="submit" class="btn btn-danger">Supprimer</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

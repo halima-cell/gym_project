@@ -1,0 +1,20 @@
+# Ce fichier peut être supprimé si symfony/security-bundle n'est pas installé.
+# Si vous voyez une erreur "no extension able to load security", supprimez ce fichier
+# ou lancez : composer remove symfony/security-bundle
+
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    providers:
+        users_in_memory: { memory: null }
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        main:
+            lazy: true
+            provider: users_in_memory
+
+    access_control: []

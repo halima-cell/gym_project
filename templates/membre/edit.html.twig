@@ -1,0 +1,96 @@
+{% extends 'base.html.twig' %}
+{% block title %}Modifier {{ membre.nomComplet }} — GymPro{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('membre_index') }}">Membres</a></li>
+                <li class="breadcrumb-item active">Modifier</li>
+            </ol>
+        </nav>
+        <h1><i class="bi bi-pencil-square me-2"></i>Modifier — {{ membre.nomComplet }}</h1>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header bg-warning text-dark py-3 fw-semibold">
+                    <i class="bi bi-pencil me-2"></i>Modifier les informations du membre
+                </div>
+                <div class="card-body p-4">
+                    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">{{ form_label(form.nom) }}</label>
+                            {{ form_widget(form.nom) }}
+                            {{ form_errors(form.nom) }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">{{ form_label(form.prenom) }}</label>
+                            {{ form_widget(form.prenom) }}
+                            {{ form_errors(form.prenom) }}
+                        </div>
+                        <div class="col-md-7">
+                            <label class="form-label fw-semibold">{{ form_label(form.email) }}</label>
+                            {{ form_widget(form.email) }}
+                            {{ form_errors(form.email) }}
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold">{{ form_label(form.telephone) }}</label>
+                            {{ form_widget(form.telephone) }}
+                            {{ form_errors(form.telephone) }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">{{ form_label(form.coach) }}</label>
+                            {{ form_widget(form.coach) }}
+                            {{ form_errors(form.coach) }}
+                        </div>
+                        <div class="col-12">
+                            <hr class="my-1">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-card-checklist me-1 text-primary"></i>
+                                {{ form_label(form.abonnement) }}
+                            </label>
+                            {{ form_widget(form.abonnement) }}
+                            {% if form.abonnement.vars.help is defined %}
+                                <div class="form-text text-muted">
+                                    <i class="bi bi-info-circle me-1"></i>{{ form.abonnement.vars.help }}
+                                </div>
+                            {% endif %}
+                            {{ form_errors(form.abonnement) }}
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning mt-3 py-2">
+                        <small>
+                            <i class="bi bi-exclamation-triangle me-1"></i>
+                            Changer l'abonnement libère l'ancien et assigne le nouveau.
+                            Si l'abonnement voulu n'apparaît pas, créez-le depuis
+                            <a href="{{ path('abonnement_new') }}" target="_blank">Nouvel abonnement</a>.
+                        </small>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning px-4">
+                            <i class="bi bi-save me-1"></i>Enregistrer les modifications
+                        </button>
+                        <a href="{{ path('membre_show', {id: membre.id}) }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Annuler
+                        </a>
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

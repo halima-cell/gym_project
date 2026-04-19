@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+{% block title %}Modifier {{ coach.nom }} — GymPro{% endblock %}
+{% block body %}
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('coach_index') }}">Coachs</a></li>
+                <li class="breadcrumb-item active">Modifier</li>
+            </ol>
+        </nav>
+        <h1><i class="bi bi-pencil-square me-2"></i>Modifier — {{ coach.nom }}</h1>
+    </div>
+</div>
+<div class="container pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header bg-warning text-dark py-3 fw-semibold">
+                    <i class="bi bi-pencil me-2"></i>Modifier les informations du coach
+                </div>
+                <div class="card-body p-4">
+                    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">{{ form_label(form.nom) }}</label>
+                        {{ form_widget(form.nom) }}
+                        {{ form_errors(form.nom) }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">{{ form_label(form.specialite) }}</label>
+                        {{ form_widget(form.specialite) }}
+                        {{ form_errors(form.specialite) }}
+                    </div>
+                    <hr>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning px-4">
+                            <i class="bi bi-save me-1"></i>Enregistrer les modifications
+                        </button>
+                        <a href="{{ path('coach_show', {id: coach.id}) }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Annuler
+                        </a>
+                    </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

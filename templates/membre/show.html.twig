@@ -1,0 +1,153 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ membre.nomComplet }} — GymPro{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('membre_index') }}">Membres</a></li>
+                <li class="breadcrumb-item active">{{ membre.nomComplet }}</li>
+            </ol>
+        </nav>
+        <h1><i class="bi bi-person-circle me-2"></i>{{ membre.nomComplet }}</h1>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header bg-dark text-white py-3">
+                    <i class="bi bi-person me-2"></i>Informations personnelles
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted"><i class="bi bi-hash me-2"></i>ID</span>
+                            <strong>#{{ membre.id }}</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted"><i class="bi bi-person me-2"></i>Nom</span>
+                            <strong>{{ membre.nom }}</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted"><i class="bi bi-person me-2"></i>Prénom</span>
+                            <strong>{{ membre.prenom }}</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted"><i class="bi bi-envelope me-2"></i>Email</span>
+                            <a href="mailto:{{ membre.email }}">{{ membre.email }}</a>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted"><i class="bi bi-telephone me-2"></i>Téléphone</span>
+                            <strong>{{ membre.telephone ?? '—' }}</strong>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span class="text-muted"><i class="bi bi-person-badge me-2"></i>Coach</span>
+                            <strong>
+                                {% if membre.coach %}
+                                    <a href="{{ path('coach_show', {id: membre.coach.id}) }}">
+                                        {{ membre.coach.nom }}
+                                    </a>
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </strong>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-footer d-flex gap-2">
+                    <a href="{{ path('membre_edit', {id: membre.id}) }}" class="btn btn-warning btn-sm">
+                        <i class="bi bi-pencil me-1"></i>Modifier
+                    </a>
+                    <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                        <i class="bi bi-trash me-1"></i>Supprimer
+                    </button>
+                    <a href="{{ path('membre_index') }}" class="btn btn-outline-secondary btn-sm ms-auto">
+                        <i class="bi bi-arrow-left me-1"></i>Retour
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header bg-dark text-white py-3">
+                    <i class="bi bi-card-checklist me-2"></i>Abonnement
+                </div>
+                <div class="card-body">
+                    {% if membre.abonnement %}
+                        {% set abo = membre.abonnement %}
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                                 style="width:56px;height:56px;background:{{ abo.isActif ? '#28a745' : '#dc3545' }};color:white;font-size:1.5rem;">
+                                <i class="bi bi-{{ abo.isActif ? 'check-circle' : 'x-circle' }}"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0 fw-bold">Abonnement {{ abo.typeLabel }}</h5>
+                                <span class="badge {{ abo.isActif ? 'bg-success' : 'bg-danger' }}">
+                                    {{ abo.isActif ? 'Actif' : 'Expiré' }}
+                                </span>
+                            </div>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span class="text-muted">Prix</span>
+                                <strong>{{ abo.prix }} DT</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span class="text-muted">Date de début</span>
+                                <strong>{{ abo.dateDebut|date('d/m/Y') }}</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span class="text-muted">Date de fin</span>
+                                <strong>{{ abo.dateFin|date('d/m/Y') }}</strong>
+                            </li>
+                        </ul>
+                        <div class="mt-3">
+                            <a href="{{ path('abonnement_show', {id: abo.id}) }}" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-eye me-1"></i>Voir l'abonnement
+                            </a>
+                            <a href="{{ path('abonnement_edit', {id: abo.id}) }}" class="btn btn-outline-warning btn-sm">
+                                <i class="bi bi-pencil me-1"></i>Modifier
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4 text-muted">
+                            <i class="bi bi-card-checklist display-4"></i>
+                            <p class="mt-2">Ce membre n'a pas d'abonnement actif.</p>
+                            <a href="{{ path('abonnement_new') }}" class="btn btn-gym btn-sm">
+                                <i class="bi bi-plus me-1"></i>Créer un abonnement
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title"><i class="bi bi-exclamation-triangle me-2"></i>Confirmer la suppression</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Supprimer définitivement <strong>{{ membre.nomComplet }}</strong> ?
+                <br><small class="text-danger">Cette action est irréversible.</small>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <form action="{{ path('membre_delete', {id: membre.id}) }}" method="post">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ membre.id) }}">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
